@@ -61,6 +61,8 @@
   .ic::after{content:"";position:absolute;inset:0;border-radius:inherit;
     background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 55%);pointer-events:none}
   .ic svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1}
+  .ic.img::after{display:none}
+  .ic img{width:100%;height:100%;display:block;border-radius:inherit;-webkit-user-drag:none;pointer-events:none}
   a.app:hover .ic{transform:translateY(-3px)}
   a.app:active .ic{transform:scale(.92)}
   .nm{font-size:12.5px;line-height:1.25;text-align:center;max-width:88px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
@@ -140,7 +142,7 @@ const C = {
 
 const GROUPS = [
   { name:'Học tập', apps:[
-    { n:'English Lab', u:'https://gaudilac.github.io/english-lab/', i:'book', c:'blue', k:'tieng anh english hoc tu vung' },
+    { n:'English Lab', u:'https://gaudilac.github.io/english-lab/', i:'book', c:'blue', img:'icons/english-lab.svg', k:'tieng anh english hoc tu vung' },
     { n:'Phòng luyện nói', u:'https://gaudilac.github.io/english-lab-shadow/', i:'mic', c:'teal', k:'speaking shadow noi english' },
     { n:'Sổ Học', u:GAS('AKfycbxVL56WNoRmN2GJGxMifVmVXV9L0dd84p18xTrx-CPz2tnKk9Bkd00PLUv_lf1TMVos'), i:'sprout', c:'green', k:'so hoc lo trinh' },
     { n:'20 Giờ', u:GAS('AKfycbwqoX91JaitDVpDL3PidNKz2NhEVjtTV00TcPjIz8fyf6ssa0jAOaFbTEiJJC1GeMQ'), i:'timer', c:'amber', k:'20 gio first 20 hours ky nang' },
@@ -177,7 +179,7 @@ function render(q){
     return `<section><h2>${esc(g.name)}</h2><div class="grid">${apps.map(a => {
       const [c1,c2] = C[a.c].split(',');
       return `<a class="app" href="${esc(a.u)}" target="_blank" rel="noopener" data-n="${esc(a.n)}">
-        <span class="ic" style="background:linear-gradient(145deg,${c1},${c2})"><button class="del" type="button" aria-label="Xoá ${esc(a.n)}">−</button><svg viewBox="0 0 24 24">${I[a.i]}</svg></span>
+        <span class="ic${a.img?' img':''}" style="background:${a.img?'#e6eefc':`linear-gradient(145deg,${c1},${c2})`}"><button class="del" type="button" aria-label="Xoá ${esc(a.n)}">−</button>${a.img?`<img src="${esc(a.img)}" alt="">`:`<svg viewBox="0 0 24 24">${I[a.i]}</svg>`}</span>
         <span class="nm">${esc(a.n)}</span></a>`;
     }).join('')}</div></section>`;
   }).join('');
